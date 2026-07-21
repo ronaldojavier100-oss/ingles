@@ -435,6 +435,9 @@
         '<button class="btn btn--sm btn--block" style="margin-top:10px" data-save-reminder="1">Activar recordatorio</button>'+
         (state.reminder?'<div class="feedback ok" style="margin-top:10px">Recordatorio activo a las '+esc(state.reminder)+' 🔔</div>':"")+
       '</div>'+
+      '<div class="card"><b>📲 Instalar la app</b>'+
+        '<div class="muted small" style="margin:4px 0 10px">Instala Fluentia en tu dispositivo para abrirla como una app y usarla sin conexión.</div>'+
+        '<button class="btn btn--block" data-install="1">Instalar Fluentia</button></div>'+
       '<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><b>🔊 Pronunciación (audio)</b>'+
         '<button class="btn btn--ghost btn--sm" data-toggle-sound="1">'+(state.sound?"Activado ✅":"Desactivado")+'</button></div>'+
         '<div class="muted small" style="margin-top:6px">Toca el botón 🔊 en el vocabulario para escuchar la palabra.</div></div>'+
@@ -790,6 +793,7 @@
     v.querySelectorAll("[data-set-level]").forEach(function(el){ el.addEventListener("click", function(){ state.level=el.getAttribute("data-set-level"); state.currentMonth=firstMonthOfLevel(state.level); save(); refreshTop(); toast("Nivel: "+state.level); render(); }); });
     var sr=v.querySelector("[data-save-reminder]"); if(sr) sr.addEventListener("click", function(){ state.reminder=$("#reminderInput").value; save(); scheduleReminder(); toast("Recordatorio activado a las "+state.reminder+" 🔔"); render(); });
     var ts=v.querySelector("[data-toggle-sound]"); if(ts) ts.addEventListener("click", function(){ state.sound=!state.sound; save(); render(); });
+    var ib=v.querySelector("[data-install]"); if(ib) ib.addEventListener("click", installApp);
     var rs=v.querySelector("[data-reset]"); if(rs) rs.addEventListener("click", function(){ openModal('<div class="h2 center">¿Reiniciar todo?</div><div class="center muted small">Se borrará tu progreso, XP, rachas y medallas.</div><button class="btn btn--block" style="margin-top:14px;background:var(--danger)" id="doReset">Sí, reiniciar</button><button class="btn btn--ghost btn--block" style="margin-top:10px" data-close="1">Cancelar</button>'); var dr=$("#doReset"); if(dr) dr.addEventListener("click", function(){ state=defaultState(); save(); closeModal(); refreshTop(); go("home"); toast("Progreso reiniciado"); }); });
 
     bindModalCommon();
@@ -821,6 +825,25 @@
       setTimeout(function(){ try{ if(Notification.permission==="granted") new Notification("Fluentia 🦉", {body:"¡Es hora de tu clase de inglés de hoy!"}); }catch(e){} }, tgt-now);
     }catch(e){}
   }
+
+  /* ---------------- Instalación PWA ---------------- */
+  function installApp(){
+    var dp = window.__deferredPrompt;
+    if(dp && dp.prompt){
+      dp.prompt();
+      if(dp.userChoice && dp.userChoice.then){
+        dp.userChoice.then(function(c){ if(c && c.outcome==="accepted") toast("¡Instalando Fluentia! 🎉"); window.__deferredPrompt=null; });
+      }
+    } else {
+      openModal('<div class="big-emo">📲</div><div class="h2 center">Instalar Fluentia</div>'+
+        '<div class="small muted" style="margin-top:10px;line-height:1.7">Si no aparece el diálogo automático, instálala manualmente:<br><br>'+
+        '<b>Android (Chrome):</b> menú ⋮ → «Instalar aplicación».<br><br>'+
+        '<b>iPhone (Safari):</b> botón Compartir → «Añadir a pantalla de inicio».<br><br>'+
+        '<b>PC (Chrome/Edge):</b> icono de instalar ⊕ en la barra de direcciones.</div>'+
+        '<button class="btn btn--block" style="margin-top:14px" data-close="1">Entendido</button>');
+    }
+  }
+  window.__fluentiaInstallable = function(){ if(route==="profile") render(); };
 
   /* ---------------- Bienvenida ---------------- */
   function welcome(){

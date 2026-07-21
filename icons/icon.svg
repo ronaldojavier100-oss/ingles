@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Fluentia">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6d5efc"/>
+      <stop offset="1" stop-color="#8b7dff"/>
+    </linearGradient>
+  </defs>
+  <!-- Fondo a sangre completa (compatible con iconos maskable) -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- Búho centrado dentro de la zona segura -->
+  <g transform="translate(256 262)">
+    <!-- orejas / plumas -->
+    <path d="M-96 -104 L-40 -60 L-108 -44 Z" fill="#ffffff" opacity="0.95"/>
+    <path d="M96 -104 L40 -60 L108 -44 Z" fill="#ffffff" opacity="0.95"/>
+    <!-- cuerpo/cabeza -->
+    <rect x="-116" y="-96" width="232" height="216" rx="108" fill="#ffffff"/>
+    <!-- ojos -->
+    <circle cx="-58" cy="-6" r="52" fill="#2b2660"/>
+    <circle cx="58" cy="-6" r="52" fill="#2b2660"/>
+    <circle cx="-58" cy="-6" r="26" fill="#ffffff"/>
+    <circle cx="58" cy="-6" r="26" fill="#ffffff"/>
+    <circle cx="-50" cy="-12" r="9" fill="#6d5efc"/>
+    <circle cx="66" cy="-12" r="9" fill="#6d5efc"/>
+    <!-- pico -->
+    <path d="M0 30 L-22 8 L22 8 Z" fill="#f9a826"/>
+    <!-- alas -->
+    <path d="M-116 20 q-24 40 6 92 q24 -18 24 -66 Z" fill="#eef0ff"/>
+    <path d="M116 20 q24 40 -6 92 q-24 -18 -24 -66 Z" fill="#eef0ff"/>
+    <!-- patas -->
+    <rect x="-30" y="118" width="12" height="26" rx="6" fill="#f9a826"/>
+    <rect x="18" y="118" width="12" height="26" rx="6" fill="#f9a826"/>
+  </g>
+</svg>

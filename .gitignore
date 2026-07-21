@@ -1,0 +1,5 @@
+# Dependencias y artefactos de prueba (no forman parte de la app)
+node_modules/
+package.json
+package-lock.json
+test-*.js

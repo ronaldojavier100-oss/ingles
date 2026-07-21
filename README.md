@@ -38,6 +38,18 @@ Descarga el repositorio y abre el archivo `index.html` con un doble clic. No nec
 
 ---
 
+## 📲 Instalar como app (PWA)
+
+Fluentia es una **PWA**: se puede instalar en el móvil o el PC y funciona **sin conexión**.
+
+- **Android (Chrome):** menú ⋮ → «Instalar aplicación».
+- **iPhone (Safari):** botón Compartir → «Añadir a pantalla de inicio».
+- **PC (Chrome/Edge):** icono de instalar ⊕ en la barra de direcciones.
+
+También tienes un botón **«Instalar Fluentia»** dentro de la app, en la sección **Perfil**. Una vez instalada, se abre con su propio icono y guarda tu progreso aunque no tengas internet.
+
+---
+
 ## 🌐 Activar GitHub Pages (una sola vez)
 
 Este repositorio incluye un flujo de trabajo automático (`.github/workflows/pages.yml`). Para publicar la web:
@@ -55,12 +67,15 @@ En un par de minutos tu app estará en el enlace de arriba.
 
 ```
 ingles/
-├── index.html          # Estructura y arranque de la app
+├── index.html              # Estructura y arranque de la app
+├── manifest.webmanifest    # Configuración de la PWA (nombre, iconos, colores)
+├── sw.js                   # Service worker (funcionamiento sin conexión)
+├── icons/                  # Iconos de la app (SVG + PNG)
 ├── css/
-│   └── styles.css       # Diseño visual (responsive, mobile-first)
+│   └── styles.css          # Diseño visual (responsive, mobile-first)
 └── js/
-    ├── curriculum.js    # Contenido: niveles, meses, semanas, clases y ejercicios
-    └── app.js           # Lógica: navegación, ejercicios, exámenes y progreso
+    ├── curriculum.js       # Contenido: niveles, meses, semanas, clases y ejercicios
+    └── app.js              # Lógica: navegación, ejercicios, exámenes y progreso
 ```
 
 ---
